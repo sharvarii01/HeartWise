@@ -29,6 +29,10 @@ const SavedSession =
 
 export async function connectOptionalMongo() {
   if (!config.isMongoConfigured) return false;
+  if (connected || mongoose.connection.readyState === 1) {
+    connected = true;
+    return true;
+  }
   try {
     await mongoose.connect(config.mongodbUri, { serverSelectionTimeoutMS: 4000 });
     connected = true;

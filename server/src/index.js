@@ -17,6 +17,7 @@ import {
 } from './db/sessionStore.js';
 
 const app = express();
+app.set('trust proxy', 1);
 
 app.use(
   cors({
@@ -26,7 +27,14 @@ app.use(
         .split(',')
         .map((o) => o.trim())
         .filter(Boolean);
-      if (allowed.includes(origin) || origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')) {
+      const vercelUrl = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '';
+      if (
+        allowed.includes(origin) ||
+        (vercelUrl && origin === vercelUrl) ||
+        origin.endsWith('.vercel.app') ||
+        origin.startsWith('http://localhost:') ||
+        origin.startsWith('http://127.0.0.1:')
+      ) {
         return cb(null, true);
       }
       return cb(new Error('Not allowed by CORS'));
@@ -223,4 +231,9 @@ async function start() {
   });
 }
 
-start();
+export default app;
+
+// Only start an HTTP listener when run directly (not inside Vercel serverless runtime)
+if (!process.env.VERCEL) {
+  start();
+}
