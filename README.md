@@ -2,6 +2,8 @@
 
 **Practice Care. Build Empathy. Preserve Dignity.**
 
+**Live Demo:** https://heartwise-six.vercel.app
+
 Heartwise is an AI-powered elderly care communication and empathy training simulator built for nursing students, healthcare learners, and caregivers. Learners practice realistic voice and text conversations with **Margaret**, an 82-year-old fictional resident with mild memory difficulties who is hesitant about taking a shower.
 
 Rather than forcing compliance, Heartwise trains learners to slow down, listen for unspoken fears, offer meaningful choices, obtain consent, and preserve dignity.
