@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FBF8F3;
+  --color-ivory-deep: #F4EFE6;
+  --color-beige: #EDE4D7;
+  --color-beige-line: #DFD4C4;
+  --color-sage: #6F8F7D;
+  --color-sage-deep: #3E5A4B;
+  --color-sage-soft: #E7EFEA;
+  --color-lavender: #8D84A8;
+  --color-lavender-deep: #534A6E;
+  --color-lavender-soft: #EFEBF5;
+  --color-charcoal: #2B2D2F;
+  --color-charcoal-muted: #5F6368;
+  --color-terracotta: #B87A62;
+  --color-terracotta-soft: #F7EAE4;
+  --font-serif: "Fraunces", "Georgia", "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-ivory);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(231, 239, 234, 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 45% at 90% 10%, rgba(239, 235, 245, 0.55) 0%, transparent 70%);
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.card-warm {
+  background: rgba(255, 253, 249, 0.92);
+  border: 1px solid #E5DACB;
+  box-shadow: 0 10px 30px -18px rgba(43, 45, 47, 0.14), 0 2px 6px -2px rgba(43, 45, 47, 0.05);
+}
+
+.card-soft {
+  background: #FFFDF9;
+  border: 1px solid #E8DEC9;
+  box-shadow: 0 6px 22px -16px rgba(43, 45, 47, 0.12);
+}
+
+/* Subtle organic custom scrollbar */
+.gentle-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+.gentle-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.gentle-scroll::-webkit-scrollbar-thumb {
+  background: #D8CEBF;
+  border-radius: 999px;
+}
+.gentle-scroll::-webkit-scrollbar-thumb:hover {
+  background: #C2B6A4;
+}
+
+/* Voice pulse ring */
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.12;
+  }
+}
+
+.animate-gentle-pulse {
+  animation: gentlePulse 2s ease-in-out infinite;
+}
